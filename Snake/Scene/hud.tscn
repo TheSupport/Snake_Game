@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3 uid="uid://crbaissbvc77n"]
+
+[ext_resource type="FontFile" uid="uid://c6smgtf7eock6" path="res://Assets/snake_godot_assets/assets/MaldiniBold.ttf" id="1_n6qgm"]
+
+[node name="Hud" type="CanvasLayer"]
+
+[node name="ScorePanel" type="Panel" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 50.0
+grow_horizontal = 2
+
+[node name="ScoreLabel" type="Label" parent="."]
+offset_left = 425.0
+offset_top = -12.0
+offset_right = 567.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.359332, 0.557774, 1, 1)
+theme_override_colors/font_outline_color = Color(0.541721, 0.690846, 1, 1)
+theme_override_fonts/font = ExtResource("1_n6qgm")
+theme_override_font_sizes/font_size = 50
+text = "Score: "
+horizontal_alignment = 1
+vertical_alignment = 1

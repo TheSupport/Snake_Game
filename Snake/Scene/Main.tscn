@@ -1,0 +1,38 @@
+[gd_scene load_steps=8 format=3 uid="uid://dsb78odd4v1yu"]
+
+[ext_resource type="Script" path="res://Scene/Main.gd" id="1_ersp2"]
+[ext_resource type="Texture2D" uid="uid://3jn5vn8je11t" path="res://Assets/snake_godot_assets/assets/bg.png" id="2_0n07n"]
+[ext_resource type="PackedScene" uid="uid://bem4bulqe35lv" path="res://Scene/snake_segment.tscn" id="2_a8374"]
+[ext_resource type="PackedScene" uid="uid://crbaissbvc77n" path="res://Scene/hud.tscn" id="3_e46b7"]
+[ext_resource type="Texture2D" uid="uid://d0k5673pm1vku" path="res://Assets/snake_godot_assets/assets/apple.png" id="5_0k6rv"]
+[ext_resource type="PackedScene" uid="uid://ofp6mtwe8tfs" path="res://Scene/game_over_menu.tscn" id="6_aei8u"]
+[ext_resource type="Texture2D" uid="uid://deprk0moer5sw" path="res://Assets/789_Lorc_RPG_icons/789_Lorc_RPG_icons/Icon.3_17.png" id="7_t5fi6"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_ersp2")
+snake_scene = ExtResource("2_a8374")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(500, 550)
+texture = ExtResource("2_0n07n")
+
+[node name="Hud" parent="." instance=ExtResource("3_e46b7")]
+
+[node name="Food" type="Sprite2D" parent="."]
+texture = ExtResource("5_0k6rv")
+offset = Vector2(25, 25)
+
+[node name="MoveTimer" type="Timer" parent="."]
+wait_time = 0.1
+
+[node name="GameOverMenu" parent="." instance=ExtResource("6_aei8u")]
+process_mode = 2
+
+[node name="Rock" type="Sprite2D" parent="."]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("7_t5fi6")
+centered = false
+offset = Vector2(-25, -25)
+
+[connection signal="timeout" from="MoveTimer" to="." method="_on_move_timer_timeout"]
+[connection signal="restart" from="GameOverMenu" to="." method="_on_game_over_menu_restart"]

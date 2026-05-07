@@ -1,0 +1,75 @@
+[gd_scene load_steps=3 format=3 uid="uid://ofp6mtwe8tfs"]
+
+[ext_resource type="Script" path="res://Scene/game_over_menu.gd" id="1_kqhga"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yto0h"]
+bg_color = Color(0.999593, 0.549389, 0.547143, 1)
+border_width_left = 15
+border_width_top = 15
+border_width_right = 15
+border_width_bottom = 15
+border_color = Color(0.54259, 0.451718, 0.0525169, 1)
+border_blend = true
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[node name="GameOverMenu" type="CanvasLayer"]
+script = ExtResource("1_kqhga")
+
+[node name="GameOverPanel" type="Panel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -20.0
+offset_right = 250.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yto0h")
+
+[node name="ResultLabel" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -215.5
+offset_top = 35.0
+offset_right = 215.5
+offset_bottom = 167.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "GAME OVER
+you fuckin 
+LOSER"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -260.0
+offset_right = 130.0
+offset_bottom = -110.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0.827766, 0.827766, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(0, 0, 1, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 1, 1)
+theme_override_font_sizes/font_size = 45
+text = "Try Again"
+
+[connection signal="pressed" from="RestartButton" to="." method="_on_restart_button_pressed"]

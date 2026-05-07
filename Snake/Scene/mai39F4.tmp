@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://dsb78odd4v1yu"]
+
+[ext_resource type="Script" path="res://Main.gd" id="1_rtkfl"]
+[ext_resource type="Texture2D" uid="uid://3jn5vn8je11t" path="res://Assets/snake_godot_assets/assets/bg.png" id="2_ctx20"]
+[ext_resource type="PackedScene" uid="uid://crbaissbvc77n" path="res://Scene/hud.tscn" id="3_5paoc"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_rtkfl")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(500, 550)
+texture = ExtResource("2_ctx20")
+
+[node name="Hud" parent="." instance=ExtResource("3_5paoc")]
